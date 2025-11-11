@@ -12,7 +12,7 @@ export const substituteTokens = (template, data) =>
               defaultTokenRegex,
               function (expression, argument) {
                   if (
-                      !data.hasOwnProperty(argument) ||
+                      !Object.prototype.hasOwnProperty.call(data, argument) ||
                       data[argument] == null
                   ) {
                       return expression;
